@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<TitledPane animated="false" prefHeight="700.0" prefWidth="1000.0" text="Gestion de Transport Multimodal" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <content>
+      <VBox spacing="10" style="-fx-padding: 10;">
+         <!-- Section de création de cargaison -->
+         <HBox alignment="CENTER_LEFT" spacing="10">
+            <Text text="Distance (km): " />
+            <TextField fx:id="distanceField" prefWidth="100" promptText="Entrer distance" />
+            <Text text="Type: " />
+            <ComboBox fx:id="typeComboBox" prefWidth="120" />
+            <Button fx:id="creerCargaisonButton" styleClass="button" text="Créer cargaison" />
+            <Button fx:id="testConnectionButton" styleClass="button" text="Test Connexion" />
+         </HBox>
+         
+         <!-- Tableau des cargaisons -->
+         <Text style="-fx-font-weight: bold; -fx-font-size: 14;" text="Liste des cargaisons:" />
+         <TableView fx:id="cargaisonTable" prefHeight="200">
+            <columns>
+                <TableColumn prefWidth="50" text="ID" />
+                <TableColumn prefWidth="100" text="Type" />
+                <TableColumn prefWidth="100" text="Distance (km)" />
+                <TableColumn prefWidth="100" text="Coût" />
+                <TableColumn prefWidth="80" text="Nbr March." />
+            </columns>
+         </TableView>
+         
+         <HBox spacing="10">
+            <Button fx:id="chargerCargaisonsButton" styleClass="button" text="Charger cargaisons" />
+            <Button fx:id="enregistrerButton" styleClass="button-success" text="Enregistrer dans BD" />
+         </HBox>
+         
+         <!-- Section de sélection -->
+         <VBox spacing="5" style="-fx-background-color: #F8F9FA; -fx-padding: 10; -fx-border-color: #DEE2E6; -fx-border-radius: 5;">
+            <Text style="-fx-font-weight: bold;" text="Cargaison sélectionnée:" />
+            <HBox spacing="20">
+               <VBox>
+                  <Text text="ID: " />
+                  <Label fx:id="selectedCargaisonIdLabel" text="Aucune" />
+               </VBox>
+               <VBox>
+                  <Text text="Type: " />
+                  <Label fx:id="selectedCargaisonTypeLabel" text="Aucune" />
+               </VBox>
+               <VBox>
+                  <Text text="Distance: " />
+                  <Label fx:id="selectedCargaisonDistanceLabel" text="0 km" />
+               </VBox>
+            </HBox>
+         </VBox>
+         
+         <!-- Message quand aucune cargaison n'est sélectionnée -->
+         <VBox fx:id="noSelectionMessage" alignment="CENTER" spacing="10" style="-fx-padding: 20;">
+            <Text style="-fx-font-size: 16; -fx-fill: #666;" text="Aucune cargaison sélectionnée" />
+            <Text style="-fx-fill: #888;" text="Veuillez sélectionner une cargaison dans le tableau pour gérer ses marchandises" />
+         </VBox>
+         
+         <!-- Panel des marchandises (visible uniquement quand une cargaison est sélectionnée) -->
+         <VBox fx:id="marchandisesPanel" spacing="10" visible="false">
+            <!-- Section d'ajout de marchandise -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+               <Text text="Ajouter marchandise:" />
+               <TextField fx:id="marchandiseIdField" prefWidth="80" promptText="ID (optionnel)" />
+               <TextField fx:id="poidsField" prefWidth="80" promptText="Poids" />
+               <TextField fx:id="volumeField" prefWidth="80" promptText="Volume" />
+               <Button fx:id="ajouterMarchandiseButton" styleClass="button-success" text="Ajouter" />
+            </HBox>
+            
+            <!-- Tableau des marchandises -->
+            <Text style="-fx-font-weight: bold; -fx-font-size: 14;" text="Marchandises dans la cargaison:" />
+            <TableView fx:id="marchandiseTable" prefHeight="150">
+                <columns>
+                    <TableColumn prefWidth="50" text="ID" />
+                    <TableColumn prefWidth="100" text="Poids (kg)" />
+                    <TableColumn prefWidth="100" text="Volume (cm³)" />
+                </columns>
+            </TableView>
+            
+            <!-- Statistiques et coût total -->
+            <HBox spacing="20" style="-fx-background-color: #ECF0F1; -fx-padding: 10; -fx-border-color: #BDC3C7; -fx-border-radius: 5;">
+               <VBox>
+                  <Text text="Volume total:" />
+                  <Label fx:id="volumeTotalLabel" text="0.00 cm³" />
+               </VBox>
+               <VBox>
+                  <Text text="Poids total:" />
+                  <Label fx:id="poidsTotalLabel" text="0.00 kg" />
+               </VBox>
+               <VBox>
+                  <Text text="Nombre de marchandises:" />
+                  <Label fx:id="nbMarchandisesLabel" text="0" />
+               </VBox>
+               <VBox>
+                  <Text style="-fx-font-weight: bold;" text="Coût total:" />
+                  <Label fx:id="coutTotalLabel" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #E74C3C;" text="0.00" />
+               </VBox>
+            </HBox>
+         </VBox>
+         
+         <!-- Zone de logs -->
+         <VBox spacing="5">
+            <Text style="-fx-font-weight: bold;" text="Logs:" />
+            <TextArea fx:id="logArea" prefHeight="100" styleClass="text-area" />
+         </VBox>
+      </VBox>
+   </content>
+</TitledPane>
