@@ -1,0 +1,47 @@
+.button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 4;
+}
+
+.button-success {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 4;
+}
+
+.button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.button-success:hover {
+    -fx-background-color: #27ae60;
+}
+
+.text-area {
+    -fx-control-inner-background: #f8f9fa;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 12px;
+}
+
+.table-view {
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 4;
+}
+
+.table-cell {
+    -fx-padding: 5 10;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.label {
+    -fx-font-weight: bold;
+}
